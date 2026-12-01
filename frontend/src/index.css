@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SPIDER-SENSE Global Styles */
+
+:root {
+  --spider-bg: #0a0a0f;
+  --spider-surface: #12121a;
+  --spider-crimson: #c41e3a;
+  --spider-orange: #ff8c00;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--spider-bg);
+  color: #e8e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #12121a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3a4a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c41e3a;
+}
+
+/* MapLibre custom styles */
+.maplibregl-canvas {
+  outline: none;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(10, 10, 15, 0.8) !important;
+  color: #6a6a7a !important;
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #4a9eff !important;
+}
+
+/* Radar scan animation */
+@keyframes radar-scan {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.radar-scan-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(196, 30, 58, 0.8), transparent);
+  transform-origin: left center;
+  animation: radar-scan 4s linear infinite;
+}
+
+/* Pulse animation for markers */
+@keyframes marker-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.marker-pulse {
+  animation: marker-pulse 2s ease-in-out infinite;
+}
+
+/* Glowing text */
+.glow-text {
+  text-shadow: 0 0 10px rgba(196, 30, 58, 0.5), 0 0 20px rgba(196, 30, 58, 0.3);
+}
+
+/* Thin technical borders */
+.tech-border {
+  border: 1px solid #2a2a3a;
+}
+
+.tech-border-light {
+  border: 1px solid #3a3a4a;
+}
+
+/* Glass-like panel (subtle, not overused) */
+.panel {
+  background: rgba(18, 18, 26, 0.95);
+  border: 1px solid #2a2a3a;
+  backdrop-filter: blur(8px);
+}
+
+/* Severity colors */
+.severity-critical { color: #ff3d3d; }
+.severity-high { color: #ff8c00; }
+.severity-moderate { color: #4a9eff; }
+.severity-low { color: #00c853; }
+
+/* Verification colors */
+.verification-official { color: #00c853; }
+.verification-verified { color: #4a9eff; }
+.verification-multiple_sources { color: #a855f7; }
+.verification-unverified { color: #ff8c00; }
+.verification-disputed { color: #ff3d3d; }
+.verification-resolved { color: #6a6a7a; }
+
+/* Status indicators */
+.status-online { color: #00c853; }
+.status-offline { color: #ff3d3d; }
+.status-connecting { color: #ff8c00; }
+.status-error { color: #ff3d3d; }
+.status-access_restricted { color: #6a6a7a; }
+
+/* Simulated data badge */
+.simulated-badge {
+  background: rgba(255, 140, 0, 0.15);
+  border: 1px solid rgba(255, 140, 0, 0.4);
+  color: #ff8c00;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Ticker animation */
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-content {
+  animation: ticker-scroll 40s linear infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
